@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizonte IPS | Exámenes médicos ocupacionales y SG-SST en Bogotá</title>
+  <meta name="description" content="Realizamos exámenes médicos ocupacionales y acompañamos a empresas en la gestión del SG-SST. Conceptos el mismo día, coordinador exclusivo y cobertura nacional. Solicita cotización.">
+  <meta name="keywords" content="exámenes médicos ocupacionales Bogotá, IPS salud ocupacional, SG-SST Colombia, examen médico laboral">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Brand colors — Official Horizonte IPS tokens */
+      --color-primary-blue: #173B70;
+      --color-deep-blue: #0D2B52;
+      --color-medium-blue: #1F5FA8;
+      --color-health-green: #49B86F;
+      --color-soft-lime: #B7CF3D;
+      --color-horizon-turquoise: #00BFA6;
+      --color-warm-coral: #FF8A7A;
+
+      /* Neutrals */
+      --color-white: #FFFFFF;
+      --color-background-light: #F6F9FB;
+      --color-border-light: #DDE7EE;
+      --color-text-gray: #4A5568;
+      --color-text-primary: #1A2F4A;
+
+      /* Functional */
+      --color-success: #2EAD67;
+      --color-warning: #F2B84B;
+      --color-error: #D64545;
+      --color-info: #1F7ACB;
+
+      /* Legacy aliases for backward compatibility */
+      --blue: var(--color-primary-blue);
+      --blue-mid: var(--color-medium-blue);
+      --blue-light: #E8F0F8;
+      --green: var(--color-health-green);
+      --green-dark: #3d9f5a;
+      --green-light: #EAF7EF;
+      --turquoise: var(--color-horizon-turquoise);
+      --coral: var(--color-warm-coral);
+      --dark: var(--color-text-primary);
+      --text: var(--color-text-gray);
+      --muted: #6B7280;
+      --border: var(--color-border-light);
+      --bg: var(--color-background-light);
+      --white: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(23,59,112,.10);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── UTILIDADES ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px; font-weight: 600;
+      font-size: 15px; text-decoration: none; cursor: pointer;
+      border: 2px solid transparent; transition: all .2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--color-horizon-turquoise); color: #fff; border-color: var(--color-horizon-turquoise); }
+    .btn-primary:hover { background: #00A88F; border-color: #00A88F; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+    .btn-outline:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+    .btn-outline-blue { background: transparent; color: var(--blue); border-color: var(--blue); }
+    .btn-outline-blue:hover { background: var(--blue-light); }
+    .section { padding: 80px 0; }
+    .section-sm { padding: 56px 0; }
+    .section-label {
+      display: inline-block; background: var(--blue-light); color: var(--blue-mid);
+      font-size: 13px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px); font-weight: 800;
+      color: var(--dark); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px; color: var(--muted); max-width: 640px;
+      line-height: 1.7;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    #header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.10); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 24px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .logo-img { height: 48px; width: auto; display: block; }
+    .logo-img--footer { height: 56px; width: auto; display: block; filter: brightness(0) invert(1); }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+    nav a {
+      text-decoration: none; color: var(--text); font-size: 14px;
+      font-weight: 500; padding: 8px 14px; border-radius: 6px;
+      transition: background .2s, color .2s;
+    }
+    nav a:hover { background: var(--bg); color: var(--blue); }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 8px); left: 0;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      min-width: 260px; padding: 8px; opacity: 0; visibility: hidden;
+      transform: translateY(-8px); transition: all .2s;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 8px; font-size: 14px;
+      color: var(--text); text-decoration: none; transition: background .2s;
+    }
+    .dropdown-menu a:hover { background: var(--bg); color: var(--blue); }
+    .dropdown-menu a .d-icon {
+      width: 32px; height: 32px; border-radius: 8px; background: var(--blue-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); font-size: 14px; flex-shrink: 0;
+    }
+
+    .header-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .btn-header { padding: 10px 20px; font-size: 14px; border-radius: 8px; }
+
+    .hamburger { display: none; border: none; background: none; cursor: pointer; padding: 8px; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--dark);
+      margin: 5px 0; border-radius: 2px; transition: .3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg, #173B70 0%, #00BFA6 100%);
+      padding: 144px 0 96px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -40%; right: -10%; width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(26,92,191,.4) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: -30%; left: -5%; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(30,158,94,.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 13px; font-weight: 500;
+      padding: 6px 14px; border-radius: 20px; margin-bottom: 24px;
+    }
+    .hero-badge i { color: var(--amber); }
+    .hero-title {
+      font-size: clamp(30px, 4.5vw, 48px); font-weight: 800;
+      color: #fff; line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-title span { color: #00BFA6; }
+    .hero-sub {
+      font-size: 17px; color: rgba(255,255,255,.82);
+      line-height: 1.75; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .hero-trust {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      color: rgba(255,255,255,.75); font-size: 13px;
+    }
+    .trust-item i { color: var(--amber); font-size: 14px; }
+    .trust-sep { color: rgba(255,255,255,.3); }
+
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px; padding: 24px;
+    }
+    .hero-card-title {
+      color: rgba(255,255,255,.6); font-size: 12px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+    .hero-stats-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-size: 32px; font-weight: 800; color: #fff; line-height: 1;
+      display: block;
+    }
+    .hero-stat .num span { color: var(--amber); }
+    .hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,.65); margin-top: 4px; }
+
+    .hero-feature {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-feature:last-child { border: none; padding-bottom: 0; }
+    .hero-feature-icon {
+      width: 36px; height: 36px; background: rgba(30,158,94,.3);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; color: #5DF0A0; flex-shrink: 0; font-size: 15px;
+    }
+    .hero-feature-text strong { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+    .hero-feature-text span { color: rgba(255,255,255,.6); font-size: 12px; }
+
+    /* ── STATS BAR ── */
+    #stats {
+      background: var(--blue);
+      padding: 0;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 36px 24px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.12);
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 40px; font-weight: 800; color: #fff;
+      display: block; line-height: 1;
+    }
+    .stat-num .plus { color: var(--amber); }
+    .stat-label { font-size: 14px; color: rgba(255,255,255,.72); margin-top: 6px; }
+    .stat-icon {
+      font-size: 22px; color: rgba(255,255,255,.25);
+      position: absolute; top: 24px; right: 24px;
+    }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--bg); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-top: 56px;
+    }
+    .service-card {
+      background: #fff; border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 36px 28px; transition: all .3s;
+      display: flex; flex-direction: column;
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow); border-color: var(--blue);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+    }
+    .service-icon.blue { background: var(--blue-light); color: var(--blue); }
+    .service-icon.green { background: var(--green-light); color: var(--green); }
+    .service-icon.amber { background: #FEF3E2; color: var(--amber); }
+    .service-card h3 { font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+    .service-card p { font-size: 15px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 24px; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--blue); font-weight: 600; font-size: 14px;
+      text-decoration: none; transition: gap .2s;
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ── CÓMO TRABAJAMOS ── */
+    #proceso { background: #fff; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; margin-top: 56px; position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: calc(12.5% + 18px); right: calc(12.5% + 18px);
+      height: 2px; background: var(--border); z-index: 0;
+    }
+    .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      font-size: 22px; font-weight: 800; display: flex;
+      align-items: center; justify-content: center;
+      margin: 0 auto 20px; border: 4px solid #fff;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+    .step h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── DIFERENCIALES ── */
+    #diferenciales { background: var(--bg); }
+    .diff-header { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+    .diff-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .diff-card {
+      background: #fff; border-radius: 14px; padding: 28px 24px;
+      border: 1px solid var(--border); transition: all .3s;
+    }
+    .diff-card:hover { box-shadow: var(--shadow); border-color: var(--blue-mid); }
+    .diff-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--blue-light); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 16px;
+    }
+    .diff-card h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .diff-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PRUEBA SOCIAL ── */
+    #testimonios { background: #fff; }
+    .testimonios-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 48px;
+    }
+    .testimonio-card {
+      background: var(--bg); border-radius: 16px;
+      padding: 32px 28px; border: 1px solid var(--border);
+      position: relative; transition: box-shadow .3s;
+    }
+    .testimonio-card:hover { box-shadow: var(--shadow); }
+    .quote-mark {
+      font-size: 64px; line-height: .8; color: var(--blue-light);
+      font-family: Georgia, serif; position: absolute; top: 20px; left: 28px;
+    }
+    .testimonio-text {
+      font-size: 15px; color: var(--text); line-height: 1.75;
+      margin-bottom: 24px; padding-top: 20px; font-style: italic;
+    }
+    .testimonio-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--blue); display: flex; align-items: center;
+      justify-content: center; color: #fff; font-weight: 700; font-size: 16px;
+    }
+    .author-name { font-size: 14px; font-weight: 600; color: var(--dark); }
+    .author-role { font-size: 13px; color: var(--muted); }
+    .stars { color: var(--amber); font-size: 13px; margin-bottom: 8px; }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: linear-gradient(135deg, #173B70 0%, #00BFA6 100%);
+      padding: 96px 0; position: relative; overflow: hidden;
+    }
+    #cta-final::before {
+      content: '';
+      position: absolute; top: -60%; right: 0; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(26,92,191,.5) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-inner { text-align: center; position: relative; z-index: 1; }
+    .cta-inner .section-title { color: #fff; }
+    .cta-inner .section-sub { color: rgba(255,255,255,.78); margin: 0 auto 40px; }
+    .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .cta-micro {
+      display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+    }
+    .cta-micro span {
+      display: flex; align-items: center; gap: 6px;
+      color: rgba(255,255,255,.65); font-size: 13px;
+    }
+    .cta-micro i { color: var(--amber); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D2B52; color: rgba(255,255,255,.75);
+      padding: 64px 0 0;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand .logo { margin-bottom: 16px; display: inline-flex; }
+    .footer-brand .logo-text strong { color: #fff; }
+    .footer-brand .logo-text span { color: rgba(255,255,255,.5); }
+    .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.1); color: rgba(255,255,255,.75);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 15px; transition: background .2s;
+    }
+    .social-btn:hover { background: var(--blue-mid); color: #fff; }
+    .footer-col h5 {
+      color: #fff; font-size: 14px; font-weight: 700;
+      margin-bottom: 16px; text-transform: uppercase;
+      letter-spacing: .05em; font-size: 12px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,.65); text-decoration: none;
+      font-size: 14px; transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-contact p {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; margin-bottom: 12px;
+    }
+    .footer-contact i { color: var(--amber); margin-top: 2px; flex-shrink: 0; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; font-size: 13px; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* ── WHATSAPP ── */
+    #wa-btn {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366; color: #fff; display: flex;
+      align-items: center; justify-content: center; font-size: 28px;
+      text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.45);
+      animation: wa-pulse 3s infinite;
+      transition: transform .2s;
+    }
+    #wa-btn:hover { transform: scale(1.1); }
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.45); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,.75); }
+    }
+    #wa-btn .wa-tooltip {
+      position: absolute; right: 70px; background: var(--dark);
+      color: #fff; font-size: 13px; font-weight: 500; padding: 6px 12px;
+      border-radius: 6px; white-space: nowrap; opacity: 0;
+      pointer-events: none; transition: opacity .2s;
+    }
+    #wa-btn:hover .wa-tooltip { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .diff-header { grid-template-columns: 1fr; gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav, .header-cta .btn-outline-blue { display: none; }
+      .hamburger { display: block; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.12); }
+      .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; gap: 32px; }
+      .steps-grid::before { display: none; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .testimonios-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .section { padding: 60px 0; }
+    }
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; }
+      .btn { justify-content: center; }
+      .cta-btns { flex-direction: column; align-items: center; }
+    }
+
+    /* ── MOBILE MENU ── */
+    #mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 16px 24px; z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu a {
+      display: block; padding: 12px 0; color: var(--text);
+      text-decoration: none; font-weight: 500;
+      border-bottom: 1px solid var(--border); font-size: 15px;
+    }
+    #mobile-menu a:last-child { border: none; }
+    #mobile-menu .mobile-cta {
+      margin-top: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <img src="img/logo-horizonte.png" alt="Horizonte IPS — Tu salud es nuestra meta" class="logo-img" />
+      </a>
+
+      <nav>
+        <a href="index.html">Inicio</a>
+        <div class="nav-dropdown">
+          <a href="#">Servicios <i class="fa-solid fa-chevron-down" style="font-size:11px"></i></a>
+          <div class="dropdown-menu">
+            <a href="examenes.html">
+              <span class="d-icon"><i class="fa-solid fa-stethoscope"></i></span>
+              <span>Exámenes médicos ocupacionales</span>
+            </a>
+            <a href="sg-sst.html">
+              <span class="d-icon"><i class="fa-solid fa-shield-halved"></i></span>
+              <span>SG-SST</span>
+            </a>
+            <a href="bienestar.html">
+              <span class="d-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+              <span>Bienestar laboral</span>
+            </a>
+          </div>
+        </div>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="cobertura.html">Cobertura</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline-blue btn-header" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="contacto.html" class="btn btn-primary btn-header">
+          Solicitar cotización
+        </a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="index.html">Inicio</a>
+  <a href="examenes.html">Exámenes médicos ocupacionales</a>
+  <a href="sg-sst.html">SG-SST</a>
+  <a href="bienestar.html">Bienestar laboral</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="cobertura.html">Cobertura</a>
+  <a href="contacto.html">Contacto</a>
+  <div class="mobile-cta">
+    <a href="contacto.html" class="btn btn-primary">Solicitar cotización</a>
+    <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline-blue" target="_blank">
+      <i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i>
+          IPS especializada en salud ocupacional empresarial
+        </div>
+        <h1 class="hero-title">
+          Exámenes médicos ocupacionales y <span>SG-SST</span> para empresas que necesitan cumplimiento, agilidad y confianza.
+        </h1>
+        <p class="hero-sub">
+          Cuidamos la salud de tus trabajadores y facilitamos la gestión de tu Sistema de Seguridad y Salud en el Trabajo con atención médica ágil, tecnología, cobertura nacional y acompañamiento especializado.
+        </p>
+        <div class="hero-btns">
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-file-invoice"></i> Solicitar cotización
+          </a>
+          <a href="#servicios" class="btn btn-outline">
+            Conocer nuestros servicios <i class="fa-solid fa-arrow-down"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-title">Lo que nos diferencia</div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="hero-feature-text">
+              <strong>Conceptos médicos el mismo día</strong>
+              <span>Sin demoras que frenen tu contratación</span>
+            </div>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="hero-feature-text">
+              <strong>Coordinador exclusivo para tu empresa</strong>
+              <span>Un solo punto de contacto para todo</span>
+            </div>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="hero-feature-text">
+              <strong>Bogotá y cobertura nacional</strong>
+              <span>Atendemos donde estén tus trabajadores</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS BAR ══ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <i class="fa-solid fa-building stat-icon"></i>
+        <span class="stat-num"><span class="plus">+</span>200</span>
+        <div class="stat-label">Empresas clientes activas</div>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-user-group stat-icon"></i>
+        <span class="stat-num"><span class="plus">+</span>20.000</span>
+        <div class="stat-label">Pacientes atendidos al año</div>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-clock stat-icon"></i>
+        <span class="stat-num">Mismo</span>
+        <div class="stat-label">día — entrega de conceptos</div>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-earth-americas stat-icon"></i>
+        <span class="stat-num">Nacional</span>
+        <div class="stat-label">Cobertura Bogotá y todo el país</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICIOS ══ -->
+<section id="servicios" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Nuestros servicios</span>
+      <h2 class="section-title">¿Qué necesita tu empresa hoy?</h2>
+      <p class="section-sub">Encontramos la solución en salud ocupacional que se adapta a tus procesos y a tus trabajadores.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon blue"><i class="fa-solid fa-stethoscope"></i></div>
+        <h3>Exámenes médicos ocupacionales</h3>
+        <p>Gestiona los exámenes de ingreso, periódicos, retiro, reintegro y post incapacidad de tus trabajadores con conceptos entregados el mismo día y coordinación exclusiva para tu empresa.</p>
+        <a href="examenes.html" class="service-link">Ver exámenes <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>SG-SST — Seguridad y Salud en el Trabajo</h3>
+        <p>Acompañamos a tu empresa en la implementación, seguimiento y mejora del Sistema de Gestión de Seguridad y Salud en el Trabajo conforme a la normatividad colombiana.</p>
+        <a href="sg-sst.html" class="service-link">Ver asesoría SG-SST <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon amber"><i class="fa-solid fa-hand-holding-heart"></i></div>
+        <h3>Bienestar laboral y servicios complementarios</h3>
+        <p>Desde semanas de la salud y talleres preventivos hasta batería de riesgo psicosocial, actividades físicas y material educativo para fortalecer la cultura de autocuidado.</p>
+        <a href="bienestar.html" class="service-link">Ver servicios complementarios <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CÓMO TRABAJAMOS ══ -->
+<section id="proceso" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Proceso</span>
+      <h2 class="section-title">Así de fácil es trabajar con Horizonte IPS</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Contacto</h4>
+        <p>Escríbenos por WhatsApp, llena el formulario o llámanos. Te atendemos de inmediato.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Coordinación</h4>
+        <p>Te asignamos un coordinador exclusivo que gestiona todo el proceso con tu equipo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Atención</h4>
+        <p>Tus trabajadores son atendidos en nuestra sede o en la ciudad que necesites.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Resultados</h4>
+        <p>Recibes los conceptos médicos el mismo día y accedes a informes digitales en tiempo real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIFERENCIALES ══ -->
+<section id="diferenciales" class="section">
+  <div class="container">
+    <div class="diff-header">
+      <div>
+        <span class="section-label">Por qué elegirnos</span>
+        <h2 class="section-title">Por qué las empresas eligen Horizonte IPS</h2>
+      </div>
+      <div>
+        <p class="section-sub">No somos una IPS más. Somos el aliado que tu área de talento humano y SST necesitaba.</p>
+        <a href="nosotros.html" class="btn btn-outline-blue" style="margin-top:20px">Conocer más sobre nosotros</a>
+      </div>
+    </div>
+    <div class="diff-grid">
+
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h4>Conceptos el mismo día</h4>
+        <p>Sin demoras que frenen tus procesos de contratación o reintegro laboral.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-user-tie"></i></div>
+        <h4>Coordinador exclusivo para tu empresa</h4>
+        <p>Una persona dedicada a gestionar y coordinar todos tus requerimientos médicos.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h4>Cobertura nacional</h4>
+        <p>Atención en Bogotá y red de atención en todo el país para empresas multiciudad.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+        <h4>Tecnología para trazabilidad</h4>
+        <p>Descarga de conceptos en tiempo real, software de historias clínicas e informes de condiciones de salud.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+        <h4>Solución integral</h4>
+        <p>Exámenes médicos, SG-SST y bienestar laboral en una sola solución sin múltiples proveedores.</p>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-hospital"></i></div>
+        <h4>Infraestructura especializada</h4>
+        <p>Sede propia con recepción, consultorios y laboratorio clínico en Bogotá.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIOS ══ -->
+<section id="testimonios" class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Testimonios</span>
+      <h2 class="section-title">Más de 200 empresas confían en Horizonte IPS</h2>
+      <p class="section-sub">Gerentes, líderes de talento humano y coordinadores de SST nos eligen por nuestra agilidad, tecnología y acompañamiento.</p>
+    </div>
+    <div class="testimonios-grid">
+
+      <div class="testimonio-card">
+        <div class="quote-mark">"</div>
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testimonio-text">Horizonte IPS nos ha acompañado en todos los procesos de ingreso y retiro de personal. La agilidad en la entrega de conceptos es un diferencial real para nuestros procesos de contratación.</p>
+        <div class="testimonio-author">
+          <div class="author-avatar">L</div>
+          <div>
+            <div class="author-name">Líder de Talento Humano</div>
+            <div class="author-role">Empresa del sector logístico</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonio-card">
+        <div class="quote-mark">"</div>
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testimonio-text">Tener un coordinador exclusivo hace toda la diferencia. No tenemos que perseguir a nadie — ellos nos anticipan y gestionan todo de forma proactiva.</p>
+        <div class="testimonio-author">
+          <div class="author-avatar">C</div>
+          <div>
+            <div class="author-name">Coordinadora SST</div>
+            <div class="author-role">Empresa de servicios</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonio-card">
+        <div class="quote-mark">"</div>
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testimonio-text">Gracias a Horizonte IPS logramos poner al día nuestra documentación de SG-SST y superar la auditoría sin contratiempos. El acompañamiento fue excepcional.</p>
+        <div class="testimonio-author">
+          <div class="author-avatar">G</div>
+          <div>
+            <div class="author-name">Gerente Administrativo</div>
+            <div class="author-role">Empresa del sector construcción</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="section-label" style="background:rgba(255,255,255,.15);color:#fff">¿Listo para empezar?</span>
+      <h2 class="section-title">¿Tu empresa necesita exámenes médicos o apoyo con el SG-SST?</h2>
+      <p class="section-sub">Cuéntanos qué necesitas y te respondemos de inmediato con una propuesta a tu medida.</p>
+      <div class="cta-btns">
+        <a href="contacto.html" class="btn btn-primary" style="font-size:16px;padding:16px 32px">
+          <i class="fa-solid fa-file-invoice"></i> Solicitar cotización
+        </a>
+        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline" style="font-size:16px;padding:16px 32px" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp
+        </a>
+      </div>
+      <div class="cta-micro">
+        <span><i class="fa-solid fa-check"></i> Atención en Bogotá y cobertura nacional</span>
+        <span><i class="fa-solid fa-check"></i> Coordinador exclusivo</span>
+        <span><i class="fa-solid fa-check"></i> Conceptos el mismo día</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="img/logo-horizonte.png" alt="Horizonte IPS" class="logo-img logo-img--footer" />
+          <div class="logo-text" style="display:none">
+            <strong>Horizonte IPS</strong>
+            <span>Salud ocupacional empresarial</span>
+          </div>
+        </a>
+        <p class="footer-desc">IPS especializada en exámenes médicos ocupacionales, SG-SST y bienestar laboral para empresas en Colombia. Bogotá y cobertura nacional.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/57XXXXXXXXXX" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="examenes.html">Exámenes de ingreso</a></li>
+          <li><a href="examenes.html">Exámenes periódicos</a></li>
+          <li><a href="examenes.html">Exámenes de retiro</a></li>
+          <li><a href="examenes.html">Post incapacidad</a></li>
+          <li><a href="sg-sst.html">Asesoría SG-SST</a></li>
+          <li><a href="bienestar.html">Bienestar laboral</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="cobertura.html">Cobertura nacional</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="contacto.html">Solicitar cotización</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h5>Contacto</h5>
+        <p><i class="fa-solid fa-location-dot"></i> [Dirección sede Bogotá]</p>
+        <p><i class="fa-solid fa-phone"></i> [Teléfono]</p>
+        <p><i class="fa-brands fa-whatsapp"></i> [WhatsApp]</p>
+        <p><i class="fa-solid fa-envelope"></i> [correo@horizonteips.com]</p>
+        <p><i class="fa-solid fa-clock"></i> Lun–Vie 7:00 a.m. – 6:00 p.m.<br>
+          <span style="padding-left:22px">Sáb 8:00 a.m. – 12:00 p.m.</span></p>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Horizonte IPS. Todos los derechos reservados.</span>
+      <span>IPS especializada en salud ocupacional — Bogotá, Colombia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ WHATSAPP FLOTANTE ══ -->
+<a href="https://wa.me/57XXXXXXXXXX" id="wa-btn" target="_blank" aria-label="Escríbenos por WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+  <span class="wa-tooltip">Escríbenos por WhatsApp</span>
+</a>
+
+<script>
+  // Header scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Smooth scroll para anclas
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        mobileMenu.classList.remove('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>

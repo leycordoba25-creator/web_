@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asesoría e implementación SG-SST para empresas en Colombia | Horizonte IPS</title>
+  <meta name="description" content="Acompañamos a tu empresa en el cumplimiento del SG-SST. Diagnóstico gratuito, implementación completa, auditorías y acompañamiento técnico permanente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #374151; background: #fff; line-height: 1.6; }
+
+    :root {
+      /* Brand colors — Official Horizonte IPS tokens */
+      --color-primary-blue: #173B70;
+      --color-deep-blue: #0D2B52;
+      --color-medium-blue: #1F5FA8;
+      --color-health-green: #49B86F;
+      --color-soft-lime: #B7CF3D;
+      --color-horizon-turquoise: #00BFA6;
+      --color-warm-coral: #FF8A7A;
+
+      /* Neutrals */
+      --color-white: #FFFFFF;
+      --color-background-light: #F6F9FB;
+      --color-border-light: #DDE7EE;
+      --color-text-gray: #4A5568;
+      --color-text-primary: #1A2F4A;
+
+      /* Legacy aliases */
+      --blue: var(--color-primary-blue);
+      --blue-mid: var(--color-medium-blue);
+      --blue-light: #E8F0F8;
+      --green: var(--color-health-green);
+      --green-dark: #3d9f5a;
+      --green-light: #EAF7EF;
+      --turquoise: var(--color-horizon-turquoise);
+      --coral: var(--color-warm-coral);
+      --red: #DC2626;
+      --red-light: #FEF2F2;
+      --dark: var(--color-text-primary);
+      --text: var(--color-text-gray);
+      --muted: #6B7280;
+      --border: var(--color-border-light);
+      --bg: var(--color-background-light);
+      --white: #FFFFFF;
+      --shadow: 0 4px 24px rgba(23,59,112,.10);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: all .2s; white-space: nowrap; font-family: 'Inter',sans-serif; }
+    .btn-primary { background: var(--color-horizon-turquoise); color: #fff; border-color: var(--color-horizon-turquoise); }
+    .btn-primary:hover { background: #00A88F; border-color: #00A88F; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.65); }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+    .btn-outline-blue { background: transparent; color: var(--blue); border-color: var(--blue); }
+    .btn-outline-blue:hover { background: var(--blue-light); }
+    .btn-sm { padding: 10px 18px; font-size: 13px; }
+    .section { padding: 80px 0; }
+    .section-bg { background: var(--bg); }
+    .section-label { display: inline-block; background: var(--blue-light); color: var(--blue-mid); font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; }
+    .section-title { font-size: clamp(26px, 3.5vw, 38px); font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 14px; }
+    .section-sub { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 620px; }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* HEADER */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,.97); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); transition: box-shadow .3s; }
+    #header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.09); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+    .logo { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    .logo-img { height: 48px; width: auto; display: block; }
+    .logo-img--footer { height: 56px; width: auto; display: block; filter: brightness(0) invert(1); }
+    nav { display: flex; align-items: center; gap: 2px; }
+    nav > a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 7px; transition: background .2s,color .2s; }
+    nav > a:hover { background: var(--bg); color: var(--blue); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a { display: flex; align-items: center; gap: 5px; text-decoration: none; color: var(--blue); background: var(--blue-light); font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 7px; }
+    .nav-dropdown > a .ch { font-size: 10px; transition: transform .2s; }
+    .nav-dropdown:hover > a .ch { transform: rotate(180deg); }
+    .dropdown-menu { position: absolute; top: calc(100% + 10px); left: 0; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,.12); min-width: 268px; padding: 8px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all .2s; }
+    .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--text); transition: background .15s; }
+    .dropdown-item:hover { background: var(--bg); }
+    .dropdown-item.current { background: var(--blue-light); }
+    .d-icon { width: 36px; height: 36px; border-radius: 9px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; color: #6B7280; font-size: 15px; flex-shrink: 0; }
+    .dropdown-item.current .d-icon { background: var(--blue); color: #fff; }
+    .d-label strong { display: block; font-size: 13px; font-weight: 600; color: var(--dark); }
+    .d-label span { font-size: 12px; color: var(--muted); }
+    .header-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .hamburger { display: none; border: none; background: none; cursor: pointer; padding: 8px; border-radius: 8px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); margin: 5px 0; border-radius: 2px; transition: .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 16px 24px 24px; z-index: 999; box-shadow: 0 12px 32px rgba(0,0,0,.10); }
+    #mobile-menu.open { display: block; }
+    .m-link { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); font-weight: 500; font-size: 15px; }
+    .m-link:last-of-type { border: none; }
+    .m-link i { color: var(--blue); width: 18px; text-align: center; }
+    .m-cta { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+    /* BREADCRUMB */
+    .breadcrumb { background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 0; margin-top: 72px; }
+    .breadcrumb-inner { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .breadcrumb-inner a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .breadcrumb-inner a:hover { color: var(--blue); }
+    .breadcrumb-inner i { font-size: 10px; }
+    .breadcrumb-inner span { color: var(--blue); font-weight: 500; }
+
+    /* HERO */
+    #page-hero { background: linear-gradient(135deg, #061840 0%, #0D3B8B 55%, #1A5CBF 100%); padding: 64px 0 72px; position: relative; overflow: hidden; }
+    #page-hero::before { content:''; position: absolute; top:-40%; right:-5%; width:500px; height:500px; background: radial-gradient(circle,rgba(26,92,191,.4) 0%,transparent 70%); border-radius:50%; }
+    .page-hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; position: relative; z-index: 1; }
+    .page-hero-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 14px; }
+    .page-hero-title { font-size: clamp(26px,3.5vw,42px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+    .page-hero-sub { font-size: 16px; color: rgba(255,255,255,.78); line-height: 1.75; max-width: 580px; margin-bottom: 32px; }
+    .page-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-alert { display: flex; align-items: flex-start; gap: 12px; background: rgba(220,38,38,.15); border: 1px solid rgba(220,38,38,.35); border-radius: 12px; padding: 16px 18px; margin-top: 24px; max-width: 580px; }
+    .hero-alert i { color: #FCA5A5; font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+    .hero-alert p { font-size: 13px; color: rgba(255,255,255,.82); line-height: 1.6; }
+    .hero-alert strong { color: #FCA5A5; }
+    .page-hero-card { background: rgba(255,255,255,.10); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 28px; min-width: 220px; flex-shrink: 0; }
+    .hero-card-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.50); margin-bottom: 16px; }
+    .hero-card-stat { text-align: center; margin-bottom: 20px; }
+    .hero-card-stat .n { font-size: 38px; font-weight: 800; color: #fff; display: block; line-height: 1; }
+    .hero-card-stat .n .acc { color: var(--amber); }
+    .hero-card-stat .l { font-size: 12px; color: rgba(255,255,255,.60); margin-top: 5px; }
+    .hero-card-divider { height: 1px; background: rgba(255,255,255,.12); margin-bottom: 16px; }
+    .hero-card-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .hero-card-item:last-child { margin: 0; }
+    .hero-card-item i { color: #5DF0A0; font-size: 13px; }
+    .hero-card-item span { font-size: 13px; color: rgba(255,255,255,.78); }
+
+    /* PROBLEMA */
+    #problema { padding: 64px 0; }
+    .problema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .problema-text p { font-size: 15px; color: var(--text); line-height: 1.8; margin-bottom: 16px; }
+    .problema-quote { background: var(--blue); border-radius: 14px; padding: 24px 28px; margin-top: 24px; }
+    .problema-quote p { font-size: 16px; color: #fff; font-style: italic; line-height: 1.7; margin: 0; }
+    .problema-quote span { display: block; font-size: 13px; color: rgba(255,255,255,.6); margin-top: 10px; font-style: normal; }
+    .riesgos-list { display: flex; flex-direction: column; gap: 12px; }
+    .riesgo-item { display: flex; align-items: flex-start; gap: 14px; background: var(--red-light); border: 1px solid #FECACA; border-radius: 12px; padding: 16px; }
+    .riesgo-item i { color: var(--red); font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .riesgo-item h4 { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+    .riesgo-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* INCLUYE */
+    #incluye { padding: 80px 0; background: var(--bg); }
+    .incluye-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; margin-top: 48px; }
+    .incluye-block { background: #fff; border-radius: 16px; border: 1px solid var(--border); padding: 28px; transition: all .25s; }
+    .incluye-block:hover { box-shadow: var(--shadow); border-color: var(--blue-mid); }
+    .incluye-block-icon { width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
+    .ib-blue { background: var(--blue-light); color: var(--blue); }
+    .ib-green { background: var(--green-light); color: var(--green); }
+    .ib-amber { background: #FEF3E2; color: var(--amber); }
+    .ib-purple { background: #F3E8FF; color: #7C3AED; }
+    .incluye-block h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 14px; }
+    .incluye-block ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .incluye-block ul li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text); line-height: 1.5; }
+    .incluye-block ul li i { color: var(--green); font-size: 12px; margin-top: 3px; flex-shrink: 0; }
+
+    /* ETAPAS */
+    #etapas { padding: 80px 0; }
+    .etapas-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .etapas-list { display: flex; flex-direction: column; gap: 0; }
+    .etapa { display: flex; gap: 20px; padding-bottom: 32px; position: relative; }
+    .etapa:last-child { padding-bottom: 0; }
+    .etapa-left { display: flex; flex-direction: column; align-items: center; }
+    .etapa-num { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .etapa-line { width: 2px; background: var(--border); flex: 1; margin-top: 8px; min-height: 32px; }
+    .etapa:last-child .etapa-line { display: none; }
+    .etapa-body { padding-top: 8px; }
+    .etapa-body h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .etapa-body p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .etapas-visual { background: linear-gradient(135deg,#0D3B8B,#1A5CBF); border-radius: 20px; padding: 36px; color: #fff; position: sticky; top: 100px; }
+    .etapas-visual h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+    .etapas-visual p { color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+    .ev-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.10); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .ev-item:last-child { margin: 0; }
+    .ev-item i { color: #5DF0A0; font-size: 16px; }
+    .ev-item span { font-size: 14px; color: rgba(255,255,255,.85); }
+    .ev-cta { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* PERFILES */
+    #perfiles { padding: 80px 0; background: var(--bg); }
+    .perfiles-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; margin-top: 48px; }
+    .perfil-card { background: #fff; border-radius: 16px; border: 1px solid var(--border); padding: 28px; display: flex; gap: 18px; transition: all .25s; }
+    .perfil-card:hover { box-shadow: var(--shadow); border-color: var(--blue-mid); }
+    .perfil-icon { width: 52px; height: 52px; border-radius: 13px; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .perfil-body h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .perfil-body p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* DIFERENCIALES */
+    #diferenciales { padding: 80px 0; }
+    .diff-header { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+    .diff-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .diff-card { background: var(--bg); border-radius: 14px; border: 1px solid var(--border); padding: 26px 22px; transition: all .25s; }
+    .diff-card:hover { box-shadow: var(--shadow); border-color: var(--blue-mid); background: #fff; }
+    .diff-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+    .diff-card h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 7px; }
+    .diff-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* FAQ */
+    #faq { padding: 80px 0; background: var(--bg); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; cursor: pointer; gap: 12px; }
+    .faq-q span { font-size: 15px; font-weight: 600; color: var(--dark); }
+    .faq-q i { color: var(--blue); font-size: 14px; transition: transform .3s; flex-shrink: 0; }
+    .faq-item.open .faq-q i { transform: rotate(180deg); }
+    .faq-item.open .faq-q { border-bottom: 1px solid var(--border); }
+    .faq-a { display: none; padding: 16px 20px; font-size: 14px; color: var(--muted); line-height: 1.75; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-cta { background: var(--blue); border-radius: 20px; padding: 36px; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+    .faq-cta h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+    .faq-cta p { color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+    .faq-cta .btn-white { background: #fff; color: var(--blue); border-color: #fff; }
+    .faq-cta .btn-white:hover { background: var(--blue-light); }
+
+    /* CTA FINAL */
+    #cta-final { background: linear-gradient(135deg,#061840 0%,#0D3B8B 100%); padding: 80px 0; position: relative; overflow: hidden; }
+    #cta-final::before { content:''; position: absolute; top:-60%; right:0; width:600px; height:600px; background: radial-gradient(circle,rgba(26,92,191,.5) 0%,transparent 70%); border-radius:50%; }
+    .cta-inner { text-align: center; position: relative; z-index: 1; }
+    .cta-inner .section-title { color: #fff; }
+    .cta-inner .section-sub { color: rgba(255,255,255,.75); margin: 0 auto 36px; }
+    .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .cta-micro { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+    .cta-micro span { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.65); font-size: 13px; }
+    .cta-micro i { color: var(--amber); }
+
+    /* FOOTER */
+    footer { background: #071F52; color: rgba(255,255,255,.72); padding: 64px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 16px; }
+    .footer-logo-icon { width: 40px; height: 40px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+    .footer-logo-text strong { display: block; font-size: 16px; font-weight: 800; color: #fff; }
+    .footer-logo-text span { font-size: 11px; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .05em; }
+    .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 8px; }
+    .soc { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.65); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; transition: background .2s; }
+    .soc:hover { background: var(--blue-mid); color: #fff; }
+    .footer-col h5 { color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 9px; }
+    .footer-col ul li a { color: rgba(255,255,255,.62); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-contact p { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; margin-bottom: 10px; line-height: 1.5; }
+    .footer-contact i { color: var(--amber); margin-top: 2px; flex-shrink: 0; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 13px; flex-wrap: wrap; gap: 10px; }
+
+    /* WHATSAPP */
+    #wa { position: fixed; bottom: 28px; right: 28px; z-index: 9999; width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,.45); animation: wap 3s infinite; transition: transform .2s; }
+    #wa:hover { transform: scale(1.1); }
+    @keyframes wap { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)}50%{box-shadow:0 4px 32px rgba(37,211,102,.75)} }
+    .wa-tip { position: absolute; right: 66px; background: #111; color: #fff; font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; font-family:'Inter',sans-serif; }
+    #wa:hover .wa-tip { opacity: 1; }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .etapas-inner { grid-template-columns: 1fr; }
+      .etapas-visual { position: static; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .diff-header { grid-template-columns: 1fr; }
+    }
+    @media(max-width:768px){
+      nav,.header-cta .btn-outline-blue { display: none; }
+      .hamburger { display: block; }
+      .page-hero-inner { grid-template-columns: 1fr; }
+      .page-hero-card { display: none; }
+      .problema-grid,.faq-grid { grid-template-columns: 1fr; }
+      .incluye-grid,.perfiles-grid { grid-template-columns: 1fr; }
+      .diff-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .section { padding: 56px 0; }
+    }
+    @media(max-width:480px){
+      .diff-grid { grid-template-columns: 1fr; }
+      .cta-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="img/logo-horizonte.png" alt="Horizonte IPS — Tu salud es nuestra meta" class="logo-img" />
+      </a>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <div class="nav-dropdown">
+          <a href="#">Servicios <i class="fa-solid fa-chevron-down ch"></i></a>
+          <div class="dropdown-menu">
+            <a href="examenes.html" class="dropdown-item">
+              <div class="d-icon"><i class="fa-solid fa-stethoscope"></i></div>
+              <div class="d-label"><strong>Exámenes médicos</strong><span>Ingreso, periódicos, retiro y más</span></div>
+            </a>
+            <a href="sg-sst.html" class="dropdown-item current">
+              <div class="d-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="d-label"><strong>SG-SST</strong><span>Asesoría e implementación</span></div>
+            </a>
+            <a href="bienestar.html" class="dropdown-item">
+              <div class="d-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <div class="d-label"><strong>Bienestar laboral</strong><span>Prevención y actividades</span></div>
+            </a>
+          </div>
+        </div>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="cobertura.html">Cobertura</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="header-cta">
+        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline-blue btn-sm" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="contacto.html" class="btn btn-primary btn-sm">Solicitar cotización</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div id="mobile-menu">
+  <a href="index.html" class="m-link"><i class="fa-solid fa-house"></i> Inicio</a>
+  <a href="examenes.html" class="m-link"><i class="fa-solid fa-stethoscope"></i> Exámenes médicos</a>
+  <a href="sg-sst.html" class="m-link"><i class="fa-solid fa-shield-halved"></i> SG-SST</a>
+  <a href="bienestar.html" class="m-link"><i class="fa-solid fa-hand-holding-heart"></i> Bienestar laboral</a>
+  <a href="nosotros.html" class="m-link"><i class="fa-solid fa-building"></i> Nosotros</a>
+  <a href="cobertura.html" class="m-link"><i class="fa-solid fa-map-location-dot"></i> Cobertura</a>
+  <a href="contacto.html" class="m-link"><i class="fa-solid fa-phone"></i> Contacto</a>
+  <div class="m-cta">
+    <a href="contacto.html" class="btn btn-primary">Solicitar diagnóstico gratuito</a>
+    <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline-blue" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <div class="breadcrumb-inner">
+      <a href="index.html">Inicio</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Servicios</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>SG-SST</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-hero-label"><i class="fa-solid fa-shield-halved"></i> &nbsp;Seguridad y Salud en el Trabajo</div>
+        <h1 class="page-hero-title">Asesoría e implementación del SG-SST para empresas en Colombia</h1>
+        <p class="page-hero-sub">Acompañamos a tu organización en el cumplimiento de los requisitos legales del Sistema de Gestión de Seguridad y Salud en el Trabajo con enfoque técnico, práctico y orientado a resultados reales.</p>
+        <div class="page-hero-btns">
+          <a href="contacto.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Solicitar diagnóstico gratuito</a>
+          <a href="#incluye" class="btn btn-outline">Ver qué incluye <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+        <div class="hero-alert">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <p>El incumplimiento del SG-SST puede generar multas de hasta <strong>500 SMMLV</strong>, cierre temporal y responsabilidad penal para el representante legal.</p>
+        </div>
+      </div>
+      <div class="page-hero-card">
+        <div class="hero-card-label">¿Por qué Horizonte IPS?</div>
+        <div class="hero-card-stat">
+          <span class="n"><span class="acc">+</span>200</span>
+          <div class="l">Empresas acompañadas</div>
+        </div>
+        <div class="hero-card-divider"></div>
+        <div class="hero-card-item"><i class="fa-solid fa-check"></i><span>Diagnóstico gratuito</span></div>
+        <div class="hero-card-item"><i class="fa-solid fa-check"></i><span>Acompañamiento continuo</span></div>
+        <div class="hero-card-item"><i class="fa-solid fa-check"></i><span>Integrado con exámenes médicos</span></div>
+        <div class="hero-card-item"><i class="fa-solid fa-check"></i><span>Multisector y multiciudad</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" class="section">
+  <div class="container">
+    <div class="problema-grid">
+      <div class="problema-text">
+        <span class="section-label">El problema real</span>
+        <h2 class="section-title">El SG-SST no debería ser una carga operativa para tu empresa</h2>
+        <p>Muchas organizaciones saben que deben implementar el Sistema de Gestión de Seguridad y Salud en el Trabajo, pero se enfrentan a tres obstáculos frecuentes: no saben por dónde empezar, no tienen tiempo para gestionarlo internamente, o no cuentan con apoyo técnico especializado.</p>
+        <p>El resultado es siempre el mismo: documentación desactualizada, estándares mínimos incompletos, auditorías que generan hallazgos y un riesgo legal latente para la empresa y sus directivos.</p>
+        <div class="problema-quote">
+          <p>"En Horizonte IPS acompañamos a las organizaciones en cada etapa del SG-SST — desde la autoevaluación inicial hasta la revisión por la alta dirección — con un enfoque técnico, práctico y adaptado a la realidad de cada empresa."</p>
+        </div>
+      </div>
+      <div class="riesgos-list">
+        <h3 style="font-size:18px;font-weight:700;color:var(--dark);margin-bottom:16px;">Riesgos del incumplimiento</h3>
+        <div class="riesgo-item">
+          <i class="fa-solid fa-circle-dollar-to-slot"></i>
+          <div>
+            <h4>Multas económicas</h4>
+            <p>Desde 1 hasta 500 SMMLV según la gravedad. Impuestas por el Ministerio de Trabajo en visitas de inspección.</p>
+          </div>
+        </div>
+        <div class="riesgo-item">
+          <i class="fa-solid fa-door-closed"></i>
+          <div>
+            <h4>Cierre temporal de operaciones</h4>
+            <p>El Ministerio puede ordenar el cierre del lugar de trabajo ante incumplimientos graves o riesgos inminentes.</p>
+          </div>
+        </div>
+        <div class="riesgo-item">
+          <i class="fa-solid fa-gavel"></i>
+          <div>
+            <h4>Responsabilidad penal</h4>
+            <p>El representante legal puede ser penalmente responsable en caso de accidentes graves o mortales sin sistema implementado.</p>
+          </div>
+        </div>
+        <div class="riesgo-item">
+          <i class="fa-solid fa-star-half-stroke"></i>
+          <div>
+            <h4>Riesgo reputacional</h4>
+            <p>Las empresas con incumplimientos en SST pueden perder licitaciones, contratos y clientes que exigen cumplimiento normativo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section id="incluye" class="section section-bg">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Alcance del servicio</span>
+      <h2 class="section-title">¿Qué hace Horizonte IPS por el SG-SST de tu empresa?</h2>
+      <p class="section-sub">Un acompañamiento completo desde el diagnóstico hasta el cierre del ciclo de gestión.</p>
+    </div>
+    <div class="incluye-grid">
+      <div class="incluye-block">
+        <div class="incluye-block-icon ib-blue"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <h3>Diagnóstico y evaluación inicial</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Autoevaluación del SG-SST conforme a los estándares mínimos del Ministerio de Trabajo</li>
+          <li><i class="fa-solid fa-check"></i> Identificación de brechas y hallazgos frente al cumplimiento normativo</li>
+          <li><i class="fa-solid fa-check"></i> Plan de acción con prioridades y cronograma de implementación</li>
+        </ul>
+      </div>
+      <div class="incluye-block">
+        <div class="incluye-block-icon ib-green"><i class="fa-solid fa-file-lines"></i></div>
+        <h3>Documentación estratégica</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Política y objetivos del SG-SST</li>
+          <li><i class="fa-solid fa-check"></i> Matriz legal actualizada</li>
+          <li><i class="fa-solid fa-check"></i> Plan anual de trabajo</li>
+          <li><i class="fa-solid fa-check"></i> Matriz de identificación de peligros y valoración de riesgos</li>
+          <li><i class="fa-solid fa-check"></i> Programa de capacitación en SST</li>
+          <li><i class="fa-solid fa-check"></i> Documentación para estándares mínimos</li>
+        </ul>
+      </div>
+      <div class="incluye-block">
+        <div class="incluye-block-icon ib-amber"><i class="fa-solid fa-gears"></i></div>
+        <h3>Gestión operativa</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Constitución y acompañamiento a COPASST y Comité de Convivencia</li>
+          <li><i class="fa-solid fa-check"></i> Investigación de accidentes e incidentes laborales</li>
+          <li><i class="fa-solid fa-check"></i> Indicadores del SG-SST</li>
+          <li><i class="fa-solid fa-check"></i> Acciones preventivas, correctivas y de mejora</li>
+        </ul>
+      </div>
+      <div class="incluye-block">
+        <div class="incluye-block-icon ib-purple"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Seguimiento y cierre del ciclo</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Revisión por la alta dirección</li>
+          <li><i class="fa-solid fa-check"></i> Auditorías internas al SG-SST</li>
+          <li><i class="fa-solid fa-check"></i> Preparación para visitas del Ministerio de Trabajo</li>
+          <li><i class="fa-solid fa-check"></i> Actualización documental periódica</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPAS -->
+<section id="etapas" class="section">
+  <div class="container">
+    <div class="etapas-inner">
+      <div>
+        <span class="section-label">Cómo trabajamos</span>
+        <h2 class="section-title">Así avanzamos juntos en el SG-SST de tu empresa</h2>
+        <p class="section-sub" style="margin-bottom:40px;">Un proceso estructurado que se adapta al tamaño, sector y nivel de avance de tu organización.</p>
+        <div class="etapas-list">
+          <div class="etapa">
+            <div class="etapa-left"><div class="etapa-num">1</div><div class="etapa-line"></div></div>
+            <div class="etapa-body">
+              <h4>Diagnóstico</h4>
+              <p>Evaluamos el estado actual del SG-SST, identificamos brechas frente a los estándares mínimos y definimos las prioridades de acción.</p>
+            </div>
+          </div>
+          <div class="etapa">
+            <div class="etapa-left"><div class="etapa-num">2</div><div class="etapa-line"></div></div>
+            <div class="etapa-body">
+              <h4>Planificación</h4>
+              <p>Construimos el plan de trabajo con actividades, responsables, fechas y recursos. Definimos la hoja de ruta del año.</p>
+            </div>
+          </div>
+          <div class="etapa">
+            <div class="etapa-left"><div class="etapa-num">3</div><div class="etapa-line"></div></div>
+            <div class="etapa-body">
+              <h4>Implementación</h4>
+              <p>Desarrollamos la documentación, ejecutamos las actividades planificadas, acompañamos los comités y apoyamos la gestión de riesgos.</p>
+            </div>
+          </div>
+          <div class="etapa">
+            <div class="etapa-left"><div class="etapa-num">4</div><div class="etapa-line"></div></div>
+            <div class="etapa-body">
+              <h4>Seguimiento</h4>
+              <p>Medimos avances con indicadores, revisamos el cumplimiento del plan anual y ajustamos según los hallazgos encontrados.</p>
+            </div>
+          </div>
+          <div class="etapa">
+            <div class="etapa-left"><div class="etapa-num">5</div><div class="etapa-line"></div></div>
+            <div class="etapa-body">
+              <h4>Cierre del ciclo</h4>
+              <p>Realizamos la revisión por la alta dirección y dejamos el sistema listo para el siguiente ciclo o para una auditoría externa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="etapas-visual">
+        <h3>Tu empresa, en regla desde el primer día</h3>
+        <p>El diagnóstico gratuito de Horizonte IPS te entrega en menos de 48 horas un informe de brechas y un plan de acción concreto para empezar a cumplir.</p>
+        <div class="ev-item"><i class="fa-solid fa-check"></i><span>Sin burocracia — empezamos con lo que tienes</span></div>
+        <div class="ev-item"><i class="fa-solid fa-check"></i><span>Adaptado al tamaño y sector de tu empresa</span></div>
+        <div class="ev-item"><i class="fa-solid fa-check"></i><span>Integrado con los exámenes médicos</span></div>
+        <div class="ev-item"><i class="fa-solid fa-check"></i><span>Acompañamiento durante todo el ciclo</span></div>
+        <div class="ev-cta">
+          <a href="contacto.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Solicitar diagnóstico gratuito</a>
+          <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline" target="_blank"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFILES -->
+<section id="perfiles" class="section section-bg">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">¿Es para mi empresa?</span>
+      <h2 class="section-title">Trabajamos con organizaciones de todos los sectores y tamaños</h2>
+    </div>
+    <div class="perfiles-grid">
+      <div class="perfil-card">
+        <div class="perfil-icon"><i class="fa-solid fa-seedling"></i></div>
+        <div class="perfil-body">
+          <h4>Empresas que están empezando</h4>
+          <p>Si tu SG-SST está en cero o tiene documentación básica incompleta, te ayudamos a estructurarlo desde el inicio con un enfoque práctico y conforme a la norma.</p>
+        </div>
+      </div>
+      <div class="perfil-card">
+        <div class="perfil-icon"><i class="fa-solid fa-rotate"></i></div>
+        <div class="perfil-body">
+          <h4>Empresas con sistema desactualizado</h4>
+          <p>Si tu sistema existe pero lleva tiempo sin actualizarse, hacemos un diagnóstico y te apoyamos en ponerlo al día antes de una auditoría o visita de inspección.</p>
+        </div>
+      </div>
+      <div class="perfil-card">
+        <div class="perfil-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+        <div class="perfil-body">
+          <h4>Empresas que necesitan mejorar su calificación</h4>
+          <p>Si necesitas mejorar tu puntaje en la autoevaluación de estándares mínimos, diseñamos un plan de acción concreto para lograrlo en el menor tiempo posible.</p>
+        </div>
+      </div>
+      <div class="perfil-card">
+        <div class="perfil-icon"><i class="fa-solid fa-handshake"></i></div>
+        <div class="perfil-body">
+          <h4>Empresas con coordinador SST interno</h4>
+          <p>Si ya tienes un responsable de SST pero necesitas apoyo técnico externo, complementamos su gestión con asesoría, documentación y auditorías especializadas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIALES -->
+<section id="diferenciales" class="section">
+  <div class="container">
+    <div class="diff-header">
+      <div>
+        <span class="section-label">¿Por qué Horizonte IPS?</span>
+        <h2 class="section-title">Un aliado técnico que entiende la operación de tu empresa</h2>
+      </div>
+      <p class="section-sub">No somos una consultora que entrega documentos. Acompañamos la implementación real para que el sistema funcione en tu empresa, no solo en el papel.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-industry"></i></div>
+        <h4>Experiencia en múltiples sectores</h4>
+        <p>Logística, construcción, manufactura, servicios, comercio y más. Conocemos las particularidades de cada sector.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+        <h4>Integrado con salud ocupacional</h4>
+        <p>SG-SST + exámenes médicos + vigilancia epidemiológica en una sola solución. Sin necesidad de múltiples proveedores.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h4>Enfoque en resultados reales</h4>
+        <p>No entregamos documentos por cumplir. Acompañamos la implementación para que el sistema funcione en tu empresa.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <h4>Acompañamiento continuo</h4>
+        <p>No desaparecemos después del diagnóstico. Estamos presentes durante todo el ciclo de gestión.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h4>Normatividad siempre actualizada</h4>
+        <p>Seguimos de cerca los cambios en la normatividad colombiana de SST para que tu empresa esté siempre al día.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h4>Diagnóstico gratuito de inicio</h4>
+        <p>Antes de comprometerte, te entregamos un informe de brechas gratuito para que sepas exactamente dónde estás.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section section-bg">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Preguntas frecuentes</span>
+      <h2 class="section-title">Todo lo que necesitas saber sobre el SG-SST</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q"><span>¿Qué es el SG-SST y por qué es obligatorio?</span><i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-a">El Sistema de Gestión de Seguridad y Salud en el Trabajo es un conjunto de normas, procesos y acciones que toda empresa en Colombia debe implementar para proteger la salud y seguridad de sus trabajadores. Es obligatorio para todas las empresas con empleados y su incumplimiento puede generar multas de hasta 500 SMMLV, cierre de operaciones y responsabilidad penal para los representantes legales.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Desde cuántas personas es obligatorio el SG-SST?</span><i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-a">El SG-SST es obligatorio para toda empresa que tenga al menos un trabajador vinculado. El nivel de exigencia varía según el número de empleados y el nivel de riesgo de la actividad económica de la empresa.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Cuánto tiempo toma implementar el SG-SST desde cero?</span><i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-a">Depende del tamaño y complejidad de la empresa. En empresas pequeñas puede lograrse una base sólida en 2 a 3 meses. En empresas medianas o con múltiples sedes, el proceso puede tomar de 4 a 6 meses. Horizonte IPS define un plan adaptado a la realidad de cada organización.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Qué pasa si el Ministerio visita mi empresa?</span><i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-a">Las sanciones pueden incluir multas desde 1 hasta 500 SMMLV según la gravedad del incumplimiento, cierre temporal del lugar de trabajo y responsabilidad personal del representante legal en casos de accidentes graves o mortales sin sistema implementado.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿Pueden acompañarme si ya tengo un coordinador SST interno?</span><i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-a">Sí. Trabajamos en complemento con tu responsable interno aportando asesoría técnica especializada, documentación, auditorías o actividades específicas según las necesidades de tu empresa.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>¿El SG-SST incluye los exámenes médicos?</span><i class="fa-solid fa-chevron-down"></i></div>
+          <div class="faq-a">Pueden contratarse de forma integrada o por separado. La ventaja de Horizonte IPS es ofrecer SG-SST + exámenes médicos + bienestar bajo un mismo aliado, facilitando la coordinación y la trazabilidad de la información de salud de tus trabajadores.</div>
+        </div>
+      </div>
+      <div class="faq-cta">
+        <h3>¿Tienes una pregunta específica?</h3>
+        <p>Nuestros especialistas en SG-SST pueden resolver tus dudas y orientarte sobre el estado de tu sistema y los pasos a seguir. Sin compromiso.</p>
+        <a href="contacto.html" class="btn btn-white" style="background:#fff;color:var(--blue);border-color:#fff;margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i> Solicitar diagnóstico gratuito</a>
+        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline" target="_blank"><i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="section-label" style="background:rgba(255,255,255,.15);color:#fff;margin-bottom:20px">¿Listo para estar en cumplimiento?</span>
+      <h2 class="section-title">¿Cuál es el estado actual del SG-SST de tu empresa?</h2>
+      <p class="section-sub">Realizamos un diagnóstico inicial para identificar tus brechas y definir un plan de acción claro. Sin compromiso, sin costo.</p>
+      <div class="cta-btns">
+        <a href="contacto.html" class="btn btn-primary" style="font-size:16px;padding:15px 30px"><i class="fa-solid fa-magnifying-glass"></i> Solicitar diagnóstico gratuito</a>
+        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-outline" style="font-size:16px;padding:15px 30px" target="_blank"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>
+      </div>
+      <div class="cta-micro">
+        <span><i class="fa-solid fa-check"></i> Acompañamiento técnico especializado</span>
+        <span><i class="fa-solid fa-check"></i> Cumplimiento normativo real</span>
+        <span><i class="fa-solid fa-check"></i> Integrado con salud ocupacional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-logo">
+          <img src="img/logo-horizonte.png" alt="Horizonte IPS" class="logo-img logo-img--footer" />
+        </a>
+        <p class="footer-desc">IPS especializada en exámenes médicos ocupacionales, SG-SST y bienestar laboral para empresas en Colombia. Bogotá y cobertura nacional.</p>
+        <div class="footer-social">
+          <a href="#" class="soc"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="soc"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="soc"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/57XXXXXXXXXX" class="soc"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="examenes.html">Examen de ingreso</a></li>
+          <li><a href="examenes.html">Examen periódico</a></li>
+          <li><a href="examenes.html">Examen de retiro</a></li>
+          <li><a href="sg-sst.html">Asesoría SG-SST</a></li>
+          <li><a href="bienestar.html">Bienestar laboral</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="cobertura.html">Cobertura nacional</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="contacto.html">Solicitar cotización</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h5>Contacto</h5>
+        <p><i class="fa-solid fa-location-dot"></i> [Dirección sede Bogotá]</p>
+        <p><i class="fa-solid fa-phone"></i> [Teléfono]</p>
+        <p><i class="fa-brands fa-whatsapp"></i> [WhatsApp]</p>
+        <p><i class="fa-solid fa-envelope"></i> [correo@horizonteips.com]</p>
+        <p><i class="fa-solid fa-clock"></i> Lun–Vie 7:00 a.m. – 6:00 p.m.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Horizonte IPS. Todos los derechos reservados.</span>
+      <span>Bogotá, Colombia — Cobertura nacional</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/57XXXXXXXXXX" id="wa" target="_blank" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+  <span class="wa-tip">Escríbenos por WhatsApp</span>
+</a>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

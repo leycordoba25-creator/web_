@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cobertura Nacional | Horizonte IPS — Salud Ocupacional en Todo Colombia</title>
+  <meta name="description" content="Horizonte IPS ofrece cobertura de salud ocupacional en Bogotá, Medellín, Cali, Barranquilla y todo Colombia. Un solo proveedor, un coordinador, trazabilidad unificada." />
+  <meta name="keywords" content="IPS salud ocupacional cobertura nacional Colombia, exámenes médicos ocupacionales todas las ciudades, IPS ocupacional red nacional, proveedor único salud ocupacional Colombia" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      /* Brand colors — Official Horizonte IPS tokens */
+      --color-primary-blue: #173B70;
+      --color-deep-blue: #0D2B52;
+      --color-medium-blue: #1F5FA8;
+      --color-health-green: #49B86F;
+      --color-soft-lime: #B7CF3D;
+      --color-horizon-turquoise: #00BFA6;
+      --color-warm-coral: #FF8A7A;
+
+      /* Neutrals */
+      --color-white: #FFFFFF;
+      --color-background-light: #F6F9FB;
+      --color-border-light: #DDE7EE;
+      --color-text-gray: #4A5568;
+      --color-text-primary: #1A2F4A;
+
+      /* Legacy aliases */
+      --blue: var(--color-primary-blue);
+      --blue-dark: var(--color-deep-blue);
+      --blue-light: #e8f0f8;
+      --green: var(--color-health-green);
+      --green-dark: #3d9f5a;
+      --green-light: #e8f7f0;
+      --amber: var(--color-warm-coral);
+      --amber-light: #fff0e8;
+      --purple: #6B4FBB;
+      --purple-light: #f0ecfb;
+      --dark: var(--color-text-primary);
+      --gray-700: var(--color-text-gray);
+      --gray-500: #6B7280;
+      --gray-200: var(--color-border-light);
+      --gray-100: var(--color-background-light);
+      --white: #FFFFFF;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(23,59,112,0.10);
+      --shadow-lg: 0 8px 40px rgba(23,59,112,0.14);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section--gray { background: var(--gray-100); }
+    .section--blue { background: var(--blue); color: var(--white); }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+    .section-label--white { color: rgba(255,255,255,0.65); }
+    .section-title { font-size: 2rem; font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 16px; }
+    .section-title--white { color: var(--white); }
+    .section-subtitle { font-size: 1.05rem; color: var(--gray-500); max-width: 640px; }
+    .section-subtitle--white { color: rgba(255,255,255,0.75); }
+    .text-center { text-align: center; }
+    .text-center .section-subtitle { margin: 0 auto; }
+
+    /* ===== BUTTONS ===== */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+    .btn--primary { background: var(--green); color: var(--white); }
+    .btn--primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn--outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.6); }
+    .btn--outline:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+    .btn--outline-dark { background: transparent; color: var(--blue); border-color: var(--blue); }
+    .btn--outline-dark:hover { background: var(--blue-light); }
+
+    /* ===== HEADER ===== */
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--white); border-bottom: 1px solid var(--gray-200); transition: box-shadow 0.3s; }
+    .header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    .logo-img { height: 48px; width: auto; display: block; }
+    .logo-img--footer { height: 56px; width: auto; display: block; filter: brightness(0) invert(1); }
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav__item { position: relative; }
+    .nav__link { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--gray-700); transition: all 0.2s; white-space: nowrap; }
+    .nav__link:hover, .nav__link.current { color: var(--blue); background: var(--blue-light); }
+    .nav__link i { font-size: 0.7rem; }
+    .dropdown { position: absolute; top: calc(100% + 8px); left: 0; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); box-shadow: var(--shadow-lg); min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s; z-index: 100; }
+    .nav__item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown__link { display: block; padding: 10px 16px; font-size: 0.88rem; color: var(--gray-700); transition: all 0.2s; }
+    .dropdown__link:hover { background: var(--gray-100); color: var(--blue); }
+    .header__cta { display: flex; align-items: center; gap: 10px; }
+    .btn--header { background: var(--green); color: var(--white); border-radius: var(--radius-sm); padding: 10px 20px; font-size: 0.88rem; }
+    .btn--header:hover { background: var(--green-dark); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-200); padding: 20px 24px; z-index: 999; box-shadow: var(--shadow-lg); max-height: calc(100vh - 72px); overflow-y: auto; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 0; font-size: 0.95rem; font-weight: 500; color: var(--gray-700); border-bottom: 1px solid var(--gray-200); }
+    .mobile-menu a.current { color: var(--green); }
+    .mobile-menu .mobile-cta { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .mobile-menu .mobile-cta .btn { justify-content: center; }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb { background: var(--gray-100); padding: 12px 0; margin-top: 72px; }
+    .breadcrumb__list { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--gray-500); flex-wrap: wrap; }
+    .breadcrumb__list a { color: var(--blue); }
+    .breadcrumb__list a:hover { text-decoration: underline; }
+    .breadcrumb__list .sep { color: var(--gray-200); }
+    .breadcrumb__list .current { color: var(--gray-500); }
+
+    /* ===== HERO ===== */
+    .hero { background: linear-gradient(135deg, var(--blue-dark) 0%, #0f4ba8 50%, #1a3d7a 100%); color: var(--white); padding: 80px 0 100px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 500px; height: 500px; border-radius: 50%; background: rgba(255,255,255,0.04); pointer-events: none; }
+    .hero__inner { display: grid; grid-template-columns: 1fr 400px; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero__tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 6px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.95); margin-bottom: 20px; }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+    .hero h1 span { color: #7DEFA3; }
+    .hero__sub { font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-bottom: 32px; max-width: 520px; }
+    .hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero__map-card { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius); padding: 28px; backdrop-filter: blur(8px); }
+    .hero__map-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 18px; }
+    .hero__city-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hero__city { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.85); }
+    .hero__city i { color: #7DEFA3; font-size: 0.75rem; }
+    .hero__city--main { font-weight: 700; color: var(--white); }
+    .hero__map-note { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.8rem; color: rgba(255,255,255,0.55); text-align: center; }
+
+    /* ===== PROBLEM ===== */
+    .problem__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .problem__text p { color: var(--gray-700); font-size: 1rem; margin-bottom: 16px; line-height: 1.7; }
+    .problem__text p:last-child { margin-bottom: 0; }
+    .problem__pains { display: flex; flex-direction: column; gap: 12px; }
+    .problem__pain { display: flex; align-items: flex-start; gap: 14px; background: #fff5f5; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 16px; }
+    .problem__pain-icon { width: 36px; height: 36px; background: #fee2e2; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #dc2626; font-size: 0.9rem; flex-shrink: 0; }
+    .problem__pain-text { font-size: 0.88rem; color: var(--gray-700); font-weight: 500; }
+    .problem__solution { background: var(--green-light); border-left: 4px solid var(--green); border-radius: var(--radius-sm); padding: 20px 24px; margin-top: 20px; }
+    .problem__solution-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 8px; }
+    .problem__solution-text { font-size: 0.95rem; color: var(--dark); font-weight: 600; line-height: 1.5; }
+
+    /* ===== CÓMO FUNCIONA ===== */
+    .how-steps { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+    .how-step { display: flex; gap: 28px; align-items: flex-start; padding: 28px 0; border-bottom: 1px solid var(--gray-200); }
+    .how-step:last-child { border-bottom: none; }
+    .how-step__left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .how-step__num { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; color: var(--white); flex-shrink: 0; }
+    .how-step:nth-child(1) .how-step__num { background: var(--blue); }
+    .how-step:nth-child(2) .how-step__num { background: var(--green); }
+    .how-step:nth-child(3) .how-step__num { background: var(--amber); }
+    .how-step:nth-child(4) .how-step__num { background: var(--purple); }
+    .how-step:nth-child(5) .how-step__num { background: var(--blue); }
+    .how-step__line { width: 2px; flex: 1; background: var(--gray-200); margin-top: 8px; min-height: 24px; }
+    .how-step:last-child .how-step__line { display: none; }
+    .how-step__content { flex: 1; padding-bottom: 8px; }
+    .how-step__title { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .how-step__text { font-size: 0.9rem; color: var(--gray-700); line-height: 1.6; }
+    .how-step__tag { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-light); color: var(--blue); border-radius: 999px; padding: 4px 12px; font-size: 0.75rem; font-weight: 600; margin-top: 10px; }
+
+    /* ===== BOGOTÁ SEDE ===== */
+    .bogota__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .bogota__text p { color: var(--gray-700); font-size: 1rem; margin-bottom: 20px; line-height: 1.7; }
+    .bogota__features { display: flex; flex-direction: column; gap: 10px; }
+    .bogota__feature { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--dark); font-weight: 500; }
+    .bogota__feature i { color: var(--green); width: 20px; text-align: center; }
+    .bogota__map { background: var(--gray-100); border-radius: var(--radius); overflow: hidden; min-height: 300px; display: flex; flex-direction: column; }
+    .bogota__map-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px; color: var(--gray-500); text-align: center; }
+    .bogota__map-placeholder i { font-size: 2.5rem; color: var(--blue); opacity: 0.4; }
+    .bogota__map-placeholder p { font-size: 0.85rem; }
+    .bogota__info { padding: 20px; background: var(--blue-light); }
+    .bogota__info-row { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--blue); margin-bottom: 6px; }
+    .bogota__info-row:last-child { margin-bottom: 0; }
+    .bogota__info-row i { width: 16px; text-align: center; }
+
+    /* ===== RED NACIONAL ===== */
+    .cities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+    .city-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 20px; text-align: center; transition: all 0.2s; position: relative; }
+    .city-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .city-card--main { border-color: var(--blue); background: var(--blue-light); }
+    .city-card__dot { width: 12px; height: 12px; border-radius: 50%; margin: 0 auto 12px; }
+    .city-card--main .city-card__dot { background: var(--blue); }
+    .city-card:not(.city-card--main) .city-card__dot { background: var(--green); }
+    .city-card__name { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .city-card--main .city-card__name { color: var(--blue); }
+    .city-card__label { font-size: 0.75rem; color: var(--gray-500); }
+    .city-card--main .city-card__label { color: var(--blue); font-weight: 600; }
+    .city-card--more { background: var(--gray-100); border-style: dashed; cursor: pointer; }
+    .city-card--more .city-card__name { color: var(--gray-500); font-size: 0.88rem; }
+    .cities-note { margin-top: 28px; background: var(--amber-light); border: 1px solid #f5c96c; border-radius: var(--radius-sm); padding: 16px 20px; font-size: 0.88rem; color: #7a4f00; display: flex; align-items: center; gap: 12px; }
+    .cities-note i { flex-shrink: 0; color: var(--amber); }
+
+    /* ===== GARANTÍAS ===== */
+    .guarantees-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .guarantee-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 28px; transition: all 0.2s; }
+    .guarantee-card:hover { background: rgba(255,255,255,0.12); }
+    .guarantee-card__icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #7DEFA3; margin-bottom: 16px; }
+    .guarantee-card__num { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+    .guarantee-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .guarantee-card p { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* ===== CTA FINAL ===== */
+    .cta-final { background: linear-gradient(135deg, var(--blue-dark), var(--blue) 50%, #1d6b3a); padding: 80px 0; text-align: center; }
+    .cta-final h2 { font-size: 2rem; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+    .cta-final p { font-size: 1.05rem; color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 36px; }
+    .cta-final__btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .cta-final__tagline { font-size: 0.88rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--dark); color: rgba(255,255,255,0.8); padding: 60px 0 32px; }
+    .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer__logo { margin-bottom: 14px; }
+    .footer__desc { font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; line-height: 1.6; }
+    .footer__contact-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
+    .footer__contact-item i { color: var(--green); width: 16px; }
+    .footer__col-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .footer__col a { display: block; font-size: 0.88rem; color: rgba(255,255,255,0.7); padding: 4px 0; transition: color 0.2s; }
+    .footer__col a:hover { color: var(--white); }
+    .footer__bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer__bottom-text { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+    .footer__badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .footer__badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+    /* ===== WHATSAPP ===== */
+    .whatsapp-btn { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--white); box-shadow: 0 4px 20px rgba(37,211,102,0.4); animation: pulse-wa 2.5s infinite; text-decoration: none; }
+    @keyframes pulse-wa { 0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); } 50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7); } }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero__city-list { grid-template-columns: repeat(3, 1fr); }
+      .problem__inner { grid-template-columns: 1fr; gap: 40px; }
+      .bogota__inner { grid-template-columns: 1fr; }
+      .cities-grid { grid-template-columns: repeat(3, 1fr); }
+      .guarantees-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 60px 0; }
+      .section-title { font-size: 1.6rem; }
+      .hero { padding: 60px 0 80px; }
+      .hero h1 { font-size: 1.9rem; }
+      .hero__city-list { grid-template-columns: repeat(2, 1fr); }
+      .nav, .header__cta { display: none; }
+      .hamburger { display: flex; }
+      .cities-grid { grid-template-columns: repeat(2, 1fr); }
+      .guarantees-grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.6rem; }
+      .hero__ctas { flex-direction: column; }
+      .hero__city-list { grid-template-columns: 1fr 1fr; }
+      .cities-grid { grid-template-columns: 1fr 1fr; }
+      .cta-final__btns { flex-direction: column; align-items: center; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="logo">
+          <img src="img/logo-horizonte.png" alt="Horizonte IPS — Tu salud es nuestra meta" class="logo-img" />
+        </a>
+        <nav class="nav">
+          <div class="nav__item">
+            <a href="examenes.html" class="nav__link">Exámenes médicos <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="examenes.html#ingreso" class="dropdown__link">Examen de ingreso</a>
+              <a href="examenes.html#periodico" class="dropdown__link">Examen periódico</a>
+              <a href="examenes.html#retiro" class="dropdown__link">Examen de retiro</a>
+              <a href="examenes.html#complementarios" class="dropdown__link">Exámenes complementarios</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a href="sg-sst.html" class="nav__link">SG-SST <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="sg-sst.html#servicios" class="dropdown__link">Diseño del sistema</a>
+              <a href="sg-sst.html#etapas" class="dropdown__link">Etapas de implementación</a>
+              <a href="sg-sst.html#perfiles" class="dropdown__link">¿A quién va dirigido?</a>
+            </div>
+          </div>
+          <div class="nav__item">
+            <a href="bienestar.html" class="nav__link">Bienestar laboral <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="bienestar.html#wellness-services" class="dropdown__link">Servicios de bienestar</a>
+              <a href="bienestar.html#complementarios" class="dropdown__link">Servicios complementarios</a>
+            </div>
+          </div>
+          <a href="nosotros.html" class="nav__link">Nosotros</a>
+          <a href="cobertura.html" class="nav__link current">Cobertura</a>
+          <a href="contacto.html" class="nav__link">Contacto</a>
+        </nav>
+        <div class="header__cta">
+          <a href="https://wa.me/57XXXXXXXXXX" class="btn btn--header" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+        <div class="hamburger" id="hamburger" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="examenes.html">Exámenes médicos</a>
+    <a href="sg-sst.html">SG-SST</a>
+    <a href="bienestar.html">Bienestar laboral</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="cobertura.html" class="current">Cobertura</a>
+    <a href="contacto.html">Contacto</a>
+    <div class="mobile-cta">
+      <a href="contacto.html" class="btn btn--outline-dark">Solicitar propuesta nacional</a>
+      <a href="https://wa.me/57XXXXXXXXXX" class="btn btn--primary" target="_blank"><i class="fa-brands fa-whatsapp"></i> Hablar por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb__list">
+        <li><a href="index.html">Inicio</a></li>
+        <li class="sep"><i class="fa-solid fa-chevron-right" style="font-size:0.65rem"></i></li>
+        <li class="current">Cobertura nacional</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <div class="hero__tag"><i class="fa-solid fa-map-location-dot"></i> Cobertura nacional</div>
+          <h1>Cobertura en Bogotá y a nivel nacional para empresas con <span>operación multiciudad</span></h1>
+          <p class="hero__sub">Gestionamos los exámenes médicos ocupacionales y los procesos de salud laboral de tus trabajadores sin importar la ciudad donde estén. Un solo proveedor, un solo coordinador, una sola trazabilidad.</p>
+          <div class="hero__ctas">
+            <a href="contacto.html" class="btn btn--primary"><i class="fa-solid fa-location-dot"></i> Consultar cobertura en mi ciudad</a>
+            <a href="https://wa.me/57XXXXXXXXXX" class="btn btn--outline" target="_blank"><i class="fa-brands fa-whatsapp"></i> Hablar con un asesor</a>
+          </div>
+        </div>
+        <div class="hero__map-card">
+          <div class="hero__map-title">Ciudades con cobertura activa</div>
+          <div class="hero__city-list">
+            <div class="hero__city hero__city--main"><i class="fa-solid fa-circle"></i> Bogotá</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Medellín</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Cali</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Barranquilla</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Bucaramanga</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Cartagena</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Pereira</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Manizales</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Ibagué</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Santa Marta</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Cúcuta</div>
+            <div class="hero__city"><i class="fa-solid fa-circle"></i> Villavicencio</div>
+          </div>
+          <div class="hero__map-note">+ más ciudades según requerimiento</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EL PROBLEMA QUE RESOLVEMOS -->
+  <section class="section">
+    <div class="container">
+      <div class="problem__inner">
+        <div class="problem__text">
+          <div class="section-label">El problema</div>
+          <h2 class="section-title">Gestionar salud ocupacional en varias ciudades no debería ser un caos</h2>
+          <p>Las empresas con operación en múltiples ciudades enfrentan siempre el mismo problema: deben contratar distintos proveedores de salud ocupacional en cada ciudad, coordinar con varios interlocutores, recibir conceptos con formatos distintos y perder trazabilidad sobre el estado de salud de sus trabajadores.</p>
+          <p>El resultado es desorganización, pérdida de tiempo para el área de talento humano y riesgo de incumplimiento normativo en algunas sedes.</p>
+          <div class="problem__solution">
+            <div class="problem__solution-label"><i class="fa-solid fa-check-circle"></i> La solución Horizonte IPS</div>
+            <div class="problem__solution-text">Un modelo de atención nacional coordinado desde un solo punto: tu coordinador exclusivo gestiona todo, sin importar cuántas ciudades tenga tu empresa.</div>
+          </div>
+        </div>
+        <div class="problem__pains">
+          <div class="problem__pain">
+            <div class="problem__pain-icon"><i class="fa-solid fa-building-circle-xmark"></i></div>
+            <div class="problem__pain-text">Múltiples proveedores por ciudad que no se coordinan entre sí</div>
+          </div>
+          <div class="problem__pain">
+            <div class="problem__pain-icon"><i class="fa-solid fa-phone-slash"></i></div>
+            <div class="problem__pain-text">Diferentes interlocutores para cada sede sin visión centralizada</div>
+          </div>
+          <div class="problem__pain">
+            <div class="problem__pain-icon"><i class="fa-solid fa-file-circle-xmark"></i></div>
+            <div class="problem__pain-text">Conceptos médicos con formatos inconsistentes entre ciudades</div>
+          </div>
+          <div class="problem__pain">
+            <div class="problem__pain-icon"><i class="fa-solid fa-chart-line" style="color:#dc2626;transform:rotate(180deg);"></i></div>
+            <div class="problem__pain-text">Pérdida de trazabilidad del estado de salud de toda la organización</div>
+          </div>
+          <div class="problem__pain">
+            <div class="problem__pain-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="problem__pain-text">Riesgo de incumplimiento normativo en sedes sin seguimiento adecuado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section section--gray" id="como-funciona">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:8px;">
+        <div class="section-label">Nuestro modelo</div>
+        <h2 class="section-title">Un modelo de atención pensado para empresas que operan en todo el país</h2>
+        <p class="section-subtitle">Cinco pasos que garantizan la misma calidad en cualquier ciudad donde estén tus trabajadores.</p>
+      </div>
+      <div style="max-width:760px;margin:0 auto;">
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-step__left">
+              <div class="how-step__num">1</div>
+              <div class="how-step__line"></div>
+            </div>
+            <div class="how-step__content">
+              <div class="how-step__title">Un solo contrato, una sola tarifa</div>
+              <div class="how-step__text">Negocias condiciones, tarifas y protocolos una sola vez con Horizonte IPS. Sin necesidad de abrir procesos de selección en cada ciudad.</div>
+              <div class="how-step__tag"><i class="fa-solid fa-check"></i> Sin burocracia multiciudad</div>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step__left">
+              <div class="how-step__num">2</div>
+              <div class="how-step__line"></div>
+            </div>
+            <div class="how-step__content">
+              <div class="how-step__title">Un coordinador que centraliza todo</div>
+              <div class="how-step__text">Tu coordinador exclusivo en Horizonte IPS gestiona los requerimientos de todas las ciudades. Tú tienes un solo punto de contacto para toda la operación nacional.</div>
+              <div class="how-step__tag"><i class="fa-solid fa-user-tie"></i> Tu coordinador exclusivo</div>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step__left">
+              <div class="how-step__num">3</div>
+              <div class="how-step__line"></div>
+            </div>
+            <div class="how-step__content">
+              <div class="how-step__title">Atención en la ciudad que necesites</div>
+              <div class="how-step__text">A través de nuestra red de aliados y sedes en las principales ciudades del país, garantizamos atención médica ocupacional con los mismos estándares de calidad que en Bogotá.</div>
+              <div class="how-step__tag"><i class="fa-solid fa-map-location-dot"></i> Misma calidad en cada ciudad</div>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step__left">
+              <div class="how-step__num">4</div>
+              <div class="how-step__line"></div>
+            </div>
+            <div class="how-step__content">
+              <div class="how-step__title">Conceptos unificados y trazables</div>
+              <div class="how-step__text">Todos los conceptos médicos, sin importar la ciudad de atención, se gestionan bajo el mismo sistema digital. Tu equipo de talento humano los descarga desde un solo lugar.</div>
+              <div class="how-step__tag"><i class="fa-solid fa-laptop-medical"></i> Descarga desde cualquier dispositivo</div>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step__left">
+              <div class="how-step__num">5</div>
+              <div class="how-step__line"></div>
+            </div>
+            <div class="how-step__content">
+              <div class="how-step__title">Informes consolidados</div>
+              <div class="how-step__text">Generamos informes de condiciones de salud por ciudad, por sede, por cargo o por la agrupación que tu empresa necesite para tomar decisiones de gestión del talento.</div>
+              <div class="how-step__tag"><i class="fa-solid fa-chart-bar"></i> Reportes multiciudad unificados</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOGOTÁ SEDE PRINCIPAL -->
+  <section class="section" id="bogota">
+    <div class="container">
+      <div class="bogota__inner">
+        <div class="bogota__text">
+          <div class="section-label">Sede principal</div>
+          <h2 class="section-title">Bogotá — Sede propia con infraestructura especializada</h2>
+          <p>Nuestra sede principal en Bogotá cuenta con infraestructura completa para la atención de exámenes médicos ocupacionales: recepción dedicada, consultorios médicos, laboratorio clínico, cabinas de audiometría y espirometría y sala de espera organizada.</p>
+          <div class="bogota__features">
+            <div class="bogota__feature"><i class="fa-solid fa-check-circle"></i> Atención médica sin cita previa para urgencias de contratación</div>
+            <div class="bogota__feature"><i class="fa-solid fa-check-circle"></i> Laboratorio clínico integrado al proceso</div>
+            <div class="bogota__feature"><i class="fa-solid fa-check-circle"></i> Exámenes complementarios y evaluaciones especializadas en el mismo lugar</div>
+            <div class="bogota__feature"><i class="fa-solid fa-check-circle"></i> Entrega de conceptos el mismo día</div>
+            <div class="bogota__feature"><i class="fa-solid fa-check-circle"></i> Coordinación directa con talento humano</div>
+          </div>
+        </div>
+        <div class="bogota__map">
+          <div class="bogota__map-placeholder">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <p>Mapa de ubicación de la sede principal en Bogotá.<br>Incluir Google Maps en implementación final.</p>
+          </div>
+          <div class="bogota__info">
+            <div class="bogota__info-row"><i class="fa-solid fa-location-dot"></i> Dirección: Bogotá, Colombia (sede a confirmar)</div>
+            <div class="bogota__info-row"><i class="fa-solid fa-clock"></i> Lunes a viernes: 7:00 am – 5:00 pm</div>
+            <div class="bogota__info-row"><i class="fa-solid fa-phone"></i> +57 XXX XXX XXXX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RED NACIONAL -->
+  <section class="section section--gray" id="red-nacional">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label">Red de atención</div>
+        <h2 class="section-title">Cobertura en las principales ciudades de Colombia</h2>
+        <p class="section-subtitle">A través de nuestra red de atención garantizamos acceso a servicios de salud ocupacional con los mismos estándares en todo el país.</p>
+      </div>
+      <div class="cities-grid">
+        <div class="city-card city-card--main">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Bogotá</div>
+          <div class="city-card__label">Sede principal propia</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Medellín</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Cali</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Barranquilla</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Bucaramanga</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Cartagena</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Pereira</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Manizales</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Ibagué</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Santa Marta</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Cúcuta</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card">
+          <div class="city-card__dot"></div>
+          <div class="city-card__name">Villavicencio</div>
+          <div class="city-card__label">Red de atención activa</div>
+        </div>
+        <div class="city-card city-card--more" style="grid-column:span 4;" onclick="document.querySelector('.cta-final').scrollIntoView({behavior:'smooth'})">
+          <div class="city-card__dot" style="background:var(--gray-500);"></div>
+          <div class="city-card__name">+ Más ciudades según requerimiento</div>
+          <div class="city-card__label">Consulta disponibilidad para tu ciudad →</div>
+        </div>
+      </div>
+      <div class="cities-note">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>¿Tu ciudad no aparece en la lista? Escríbenos — evaluamos la cobertura según el volumen y la periodicidad del requerimiento. Nuestro objetivo es acompañar a tu empresa donde la necesites.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LO QUE NO CAMBIA EN NINGUNA CIUDAD -->
+  <section class="section section--blue">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label section-label--white">Garantías de calidad</div>
+        <h2 class="section-title section-title--white">En cualquier ciudad, el mismo estándar Horizonte IPS</h2>
+        <p class="section-subtitle section-subtitle--white">La cobertura nacional no significa calidad variable. Significa el mismo modelo de atención donde sea que estén tus trabajadores.</p>
+      </div>
+      <div class="guarantees-grid">
+        <div class="guarantee-card">
+          <div class="guarantee-card__icon"><i class="fa-solid fa-user-tie"></i></div>
+          <div class="guarantee-card__num">Garantía 01</div>
+          <h3>Mismo coordinador exclusivo</h3>
+          <p>Un solo interlocutor gestiona todos los requerimientos, sin importar la ciudad. Tú nunca tienes que buscar a quién llamar.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-card__icon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="guarantee-card__num">Garantía 02</div>
+          <h3>Mismos tiempos de respuesta</h3>
+          <p>Conceptos médicos entregados con la misma agilidad en Bogotá que en cualquier otra ciudad de nuestra red.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-card__icon"><i class="fa-solid fa-laptop-medical"></i></div>
+          <div class="guarantee-card__num">Garantía 03</div>
+          <h3>Misma trazabilidad digital</h3>
+          <p>Todos los conceptos se gestionan en el mismo sistema y están disponibles para descarga inmediata desde cualquier dispositivo.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-card__icon"><i class="fa-solid fa-file-medical"></i></div>
+          <div class="guarantee-card__num">Garantía 04</div>
+          <h3>Mismo formato de concepto médico</h3>
+          <p>Sin inconsistencias entre documentos de distintas ciudades que compliquen los procesos de talento humano.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-card__icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <div class="guarantee-card__num">Garantía 05</div>
+          <h3>Mismo protocolo de atención</h3>
+          <p>Los trabajadores reciben la misma valoración médica rigurosa, con el mismo enfoque ocupacional, sin importar la ciudad.</p>
+        </div>
+        <div class="guarantee-card">
+          <div class="guarantee-card__icon"><i class="fa-solid fa-chart-bar"></i></div>
+          <div class="guarantee-card__num">Garantía 06</div>
+          <h3>Informes consolidados multiciudad</h3>
+          <p>Visibilidad completa del estado de salud de toda la organización, agrupada por ciudad, sede o área según necesites.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px;">
+        <a href="contacto.html" class="btn btn--primary" style="font-size:1rem;padding:16px 36px;">
+          <i class="fa-solid fa-file-lines"></i> Solicitar propuesta nacional
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="container">
+      <h2>¿Tu empresa opera en más de una ciudad?</h2>
+      <p>Cuéntanos en qué ciudades tienes trabajadores y cuántos exámenes necesitas gestionar. Te diseñamos una propuesta de cobertura nacional a medida.</p>
+      <div class="cta-final__btns">
+        <a href="contacto.html" class="btn btn--primary" style="font-size:1rem;padding:16px 32px;">
+          <i class="fa-solid fa-file-lines"></i> Solicitar propuesta nacional
+        </a>
+        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn--outline" style="font-size:1rem;padding:16px 32px;" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp
+        </a>
+      </div>
+      <div class="cta-final__tagline">Un proveedor · Un coordinador · Cobertura en todo el país</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">
+            <img src="img/logo-horizonte.png" alt="Horizonte IPS" class="logo-img logo-img--footer" />
+          </div>
+          <p class="footer__desc">IPS especializada en salud ocupacional, medicina del trabajo y bienestar laboral. Acompañamos a empresas colombianas en el cumplimiento de sus obligaciones de SST y en la construcción de ambientes de trabajo más saludables.</p>
+          <div class="footer__contact-item"><i class="fa-solid fa-phone"></i> +57 XXX XXX XXXX</div>
+          <div class="footer__contact-item"><i class="fa-solid fa-envelope"></i> info@horizonteips.com</div>
+          <div class="footer__contact-item"><i class="fa-solid fa-location-dot"></i> Bogotá, Colombia</div>
+        </div>
+        <div class="footer__col">
+          <div class="footer__col-title">Servicios</div>
+          <a href="examenes.html">Exámenes médicos</a>
+          <a href="sg-sst.html">SG-SST</a>
+          <a href="bienestar.html">Bienestar laboral</a>
+          <a href="examenes.html#complementarios">Exámenes complementarios</a>
+        </div>
+        <div class="footer__col">
+          <div class="footer__col-title">Empresa</div>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="cobertura.html">Cobertura nacional</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="nosotros.html#equipo">Nuestro equipo</a>
+        </div>
+        <div class="footer__col">
+          <div class="footer__col-title">Legal</div>
+          <a href="#">Habilitación IPS</a>
+          <a href="#">Política de privacidad</a>
+          <a href="#">Tratamiento de datos</a>
+          <a href="#">Términos del servicio</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__bottom-text">© 2025 Horizonte IPS. Todos los derechos reservados.</div>
+        <div class="footer__badges">
+          <div class="footer__badge">IPS Habilitada</div>
+          <div class="footer__badge">Cobertura Nacional</div>
+          <div class="footer__badge">12+ Ciudades</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP BUTTON -->
+  <a href="https://wa.me/57XXXXXXXXXX" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
